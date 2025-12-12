@@ -1,0 +1,29 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define ANCHO 128  // ancho del display en pixeles
+#define ALTO 64    // alto del display en pixeles
+
+// Crear objeto display (dirección I2C 0x3C o 0x3D según modelo)
+Adafruit_SSD1306 display(ANCHO, ALTO, &Wire, -1);
+
+void setup() {
+  
+  Serial.begin(9600);
+
+  // Inicializa el display
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("No se encontró pantalla OLED");
+    for (;;);
+  }
+}
+
+void loop() {
+  display.clearDisplay();         // limpia pantalla
+  display.setTextSize(1);         // tamaño de texto (1 a 3)
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(10, 20);      // posición del texto
+  display.println("Hola Mundo");
+  display.display();              // actualiza la pantalla
+}
